@@ -11,24 +11,45 @@
  fileDescription | String | 선택 | 업로드 되는 파일 설명입니다.
  + fileDescription에 종류, 위치, 크기, 업로드 날짜, 수정한 날짜 포함 
 
+POST /upload HTTP/1.1 
+Content-Type: application/json 
+{  
+    "userId": "seyeon", 
+    "fileName": "IMG_20240706_223554_796.jpg",
+    "fileDescription": {
+         "fileType": "jpg",
+         "fileLocation": "/자동올리기/",
+         "fileSize": 1587485,
+         "uploadDate": "2024. 07. 07. 오전 03:01",
+         "modifiedDate": "2024. 07. 06. 오후 10:35"
+    }
+}
+
 ### response
  필드 | 타입 | 필수 여부 | 설명
  --- | --- | --- | ---
  fileUrl | String | 필수 | 파일이 업로드 될 때 필요한 URL 입니다.
 
-### HTTP 상태 코드
- 상태코드 | 설명 | 비고
- --- | --- | ---
- 200 | OK | 요청이 성공적으로 완료되었다는 의미입니다.
-  |  | 
-  |  | 
+HTTP/1.1 201 Created 
+Content-Type: application/json 
+Content-Length: 1587485 
+Location: /upload/100 
+{  
+    "fileUrl": "http://naver.me/xq3rZXIH"
+}
+
+###상태 코드
+* 2xx (Successful): 요청 정상 처리
+* 3xx (Redirection): 요청을 완료하려면 추가 행동이 필요
+* 4xx (Client Error): 클라이언트 오류, 잘못된 문법등으로 서버가 요청을 수행할 수 없음
+* 5xx (Server Error): 서버 오류, 서버가 정상 요청을 처리하지 못함
 
 * 파일 업로드 할 때 파일 이름이 같은 게 있다면, 기존 파일이 덮어씌워질 수 있습니다. 
  *  ### 해결책
    1.  숫자 붙여서 중복 방지
-     + 이미 name이라는 파일이 있다면, 다른 name 파일을 올릴 때 name(1)이라는 파일 이름을 만들어서 중복을 방지합니다.
+     *  이미 name이라는 파일이 있다면, 다른 name 파일을 올릴 때 name(1)이라는 파일 이름을 만들어서 중복을 방지합니다.
    2.  UUID 방식
-     + UUID 방식은 고유식별자 방식으로, 중복될 확률이 희박합니다. UUID 방식으로 파일에 랜덤 이름을 붙여서 중복을 방지합니다. 
+     *  UUID 방식은 고유식별자 방식으로, 중복될 확률이 희박합니다. UUID 방식으로 파일에 랜덤 이름을 붙여서 중복을 방지합니다. 
    3. timestamp
      *  파일명에 업로드 시간을 올려서 중복을 방지합니다.
- + 세가지 방법 중에 어떤 게 좋을지 고민중..
+ *  세가지 방법 중에 어떤 게 좋을지 고민중..
