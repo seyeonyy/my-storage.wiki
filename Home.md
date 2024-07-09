@@ -11,9 +11,9 @@
  fileDescription | String | 선택 | 업로드 되는 파일 설명입니다.
  + fileDescription에 종류, 위치, 크기, 업로드 날짜, 수정한 날짜 포함 
 
+```json
 POST /upload HTTP/1.1 
 Content-Type: application/json 
-```json
 {  
     "userId": "seyeon", 
     "fileName": "IMG_20240706_223554_796.jpg",
@@ -32,7 +32,7 @@ Content-Type: application/json
  --- | --- | --- | ---
  fileUrl | String | 필수 | 파일이 업로드 될 때 필요한 URL 입니다.
 
-'''yaml
+```json
 HTTP/1.1 201 Created 
 Content-Type: application/json 
 Content-Length: 1587485 
@@ -40,7 +40,8 @@ Location: /upload/100
 {  
     "fileUrl": "http://naver.me/xq3rZXIH"
 }
-'''
+```
+
 ###상태 코드
 * 2xx (Successful): 요청 정상 처리
 * 3xx (Redirection): 요청을 완료하려면 추가 행동이 필요
