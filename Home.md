@@ -22,9 +22,6 @@ Content-Disposition: form-data; name="fileName"
 IMG_20240706_223554_796.jpg
 
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="fileDescription"
-
-------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="file"; filename="IMG_20240706_223554_796.jpg"
 Content-Type: image/jpeg
 
