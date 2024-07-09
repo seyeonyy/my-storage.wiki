@@ -11,9 +11,9 @@
  fileDescription | String | 선택 | 업로드 되는 파일 설명입니다.
  + fileDescription에 종류, 위치, 크기, 업로드 날짜, 수정한 날짜 포함 
 
-'''yaml
 POST /upload HTTP/1.1 
 Content-Type: application/json 
+'''yaml
 {  
     "userId": "seyeon", 
     "fileName": "IMG_20240706_223554_796.jpg",
