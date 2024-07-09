@@ -25,7 +25,7 @@ Content-Type: application/json
          "modifiedDate": "2024. 07. 06. 오후 10:35"
     }
 }
-'''
+
 ### response
  필드 | 타입 | 필수 여부 | 설명
  --- | --- | --- | ---
