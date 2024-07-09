@@ -11,7 +11,7 @@
  fileDescription | String | 선택 | 업로드 되는 파일 설명입니다.
  + fileDescription에 종류, 위치, 크기, 업로드 날짜, 수정한 날짜 포함 
 
-```json
+```jsonc
 POST /upload HTTP/1.1 
 Content-Type: application/json 
 {  
@@ -32,7 +32,7 @@ Content-Type: application/json
  --- | --- | --- | ---
  fileUrl | String | 필수 | 파일이 업로드 될 때 필요한 URL 입니다.
 
-```json
+```jsonc
 HTTP/1.1 201 Created 
 Content-Type: application/json 
 Content-Length: 1587485 
