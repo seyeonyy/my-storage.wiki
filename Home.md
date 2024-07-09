@@ -8,37 +8,50 @@
  --- | --- | --- | ---
  userId | String | 필수 | 파일이 업로드 될 때 유저 정보도 함께 전달 됩니다.
  fileName | String | 필수 | 업로드 되는 파일 이름 입니다.
- fileDescription | String | 선택 | 업로드 되는 파일 설명입니다.
- + fileDescription에 종류, 위치, 크기, 업로드 날짜, 수정한 날짜 포함 
 
 ```jsonc
-POST /upload HTTP/1.1 
-Content-Type: application/json 
-{  
-    "userId": "seyeon", 
-    "fileName": "IMG_20240706_223554_796.jpg",
-    "fileDescription": {
-         "fileType": "jpg",
-         "fileLocation": "/자동올리기/",
-         "fileSize": 1587485,
-         "uploadDate": "2024. 07. 07. 오전 03:01",
-         "modifiedDate": "2024. 07. 06. 오후 10:35"
-    }
-}
+POST /upload HTTP/1.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW  
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="userId"
+seyeon
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="fileName"
+IMG_20240706_223554_796.jpg
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="fileDescription"
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="IMG_20240706_223554_796.jpg"
+Content-Type: image/jpeg
+
+[binary file data]
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
 ```
 
 ### response
  필드 | 타입 | 필수 여부 | 설명
  --- | --- | --- | ---
  fileUrl | String | 필수 | 파일이 업로드 될 때 필요한 URL 입니다.
+ fileDescription | String | 선택 | 업로드 되는 파일 설명입니다.
+ + fileDescription에 종류, 위치, 크기, 업로드 날짜, 수정한 날짜 포함 
 
 ```jsonc
 HTTP/1.1 201 Created 
 Content-Type: application/json 
-Content-Length: 1587485 
 Location: /upload/100 
-{  
-    "fileUrl": "http://naver.me/xq3rZXIH"
+{   "message": "파일이 정상적으로 업로드되었습니다.",
+    "fileUrl": "http://naver.me/xq3rZXIH",
+    "fileDescription": {
+        "fileType": "jpg",
+        "fileLocation": "/자동올리기/",
+        "fileSize": 1587485,
+        "uploadDate": "2024. 07. 07. 오전 03:01",
+        "modifiedDate": "2024. 07. 06. 오후 10:35"
+    }
 }
 ```
 
