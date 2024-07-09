@@ -13,7 +13,7 @@
 
 POST /upload HTTP/1.1 
 Content-Type: application/json 
-'''yaml
+```json
 {  
     "userId": "seyeon", 
     "fileName": "IMG_20240706_223554_796.jpg",
@@ -25,6 +25,7 @@ Content-Type: application/json
          "modifiedDate": "2024. 07. 06. 오후 10:35"
     }
 }
+```
 
 ### response
  필드 | 타입 | 필수 여부 | 설명
