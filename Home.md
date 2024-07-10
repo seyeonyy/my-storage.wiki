@@ -7,26 +7,21 @@
  필드 | 타입 | 필수 여부 | 설명
  --- | --- | --- | ---
  userId | String | 필수 | 파일이 업로드 될 때 유저 정보도 함께 전달 됩니다.
- fileName | String | 필수 | 업로드 되는 파일 이름 입니다.
-
+ 
 ```jsonc
 POST /upload HTTP/1.1
-Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW  
+Content-Type: multipart/form-data; boundary=-----XXX  
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+-----XXX
 Content-Disposition: form-data; name="userId"
 seyeon
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="fileName"
-IMG_20240706_223554_796.jpg
-
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="file"; filename="IMG_20240706_223554_796.jpg"
+-----XXX
+Content-Disposition: form-data; name="file1"; filename="IMG_20240706_223554_796.jpg"
 Content-Type: image/jpeg
 
-[binary file data]
-------WebKitFormBoundary7MA4YWxkTrZu0gW--
+109238a9o0p3eqwokjasd09ou3oirjwoe9u34ouief... 
+-----XXX--
 ```
 
 ### response
