@@ -10,7 +10,9 @@
  
 ```jsonc
 POST /upload HTTP/1.1
-Content-Type: multipart/form-data; boundary=-----XXX  
+Host: localhost:8080 
+Content-Type: multipart/form-data; boundary=-----XXX
+Content-Length: 10457 
 
 -----XXX
 Content-Disposition: form-data; name="userId"
