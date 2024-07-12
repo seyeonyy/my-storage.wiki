@@ -37,7 +37,8 @@ Content-Type: image/jpeg
 
 ```jsonc
 HTTP/1.1 201 Created 
-Content-Type: application/json 
+Content-Type: application/json
+Set-Cookie: userId=seyeon
 Location: /upload/filename
 {   "message": "파일이 정상적으로 업로드되었습니다.",
     "fileUrl": "http://naver.me/xq3rZXIH",
@@ -74,12 +75,12 @@ ex) 이 위치에 같은 파일의 이름이 이미 있습니다. 기존 파일�
 
 ### 파일 삭제 api 입니다.
 
-### DELETE: /upload/filename
+### DELETE: /filename
 
 ### request
 
 ```jsonc
-DELETE /upload/filename HTTP/1.1 
+DELETE /filename HTTP/1.1 
 Host: localhost:8080
 ```
 
@@ -88,7 +89,7 @@ Host: localhost:8080
 ```jsonc
 HTTP/1.1 204 No Content
 Content-Type: application/json 
-Location: /upload/filename
+Location: /filename
 {
     "message": 파일이 정상적으로 삭제되었습니다.
 }
@@ -97,7 +98,7 @@ Location: /upload/filename
 ```jsonc
 HTTP/1.1 404 Not Found
 Content-Type: application/json 
-Location: /upload/filename
+Location: /filename
 {
     "message": 파일이 존재하지 않습니다.
 }
@@ -107,4 +108,49 @@ Location: /upload/filename
 
 ### 파일 다운로드 api 입니다.
 
-### 
+### GET: /filename
+
+### request
+* 첫 번째 요청
+```jsonc
+GET /filename HTTP/1.1 
+Host: localhost:8080
+```
+* 두 번째 요청
+```jsonc
+GET /filename 
+If-None-Match: "aaaaaaaaaa"
+```
+
+### response
+* 첫 번째 요청
+```jsonc
+HTTP/1.1 200 OK 
+Content-Type: image/jpeg
+Set-Cookie: userId=seyeon
+cache-control: max-age=60 
+ETag: "aaaaaaaaaa" 
+Content-Length: 34012
+
+lkj123kljoiasudlkjaweioluywlnfdo912u34ljko98udjklasl
+kjdfl;qkawj9;o4ruawsldkal;skdjfa;ow9ejkl3123123
+```
+* 두 번째 요청(데이터가 이미 있을 때)
+```jsonc
+HTTP/1.1 304 Not Modified
+Content-Type: image/jpeg 
+Set-Cookie: userId=seyeon
+cache-control: max-age=60 
+ETag: "aaaaaaaaaa" 
+Content-Length: 34012
+
+* 다른 접근자가 파일 다운로드를 시도했을 때
+```jsonc
+HTTP/1.1 403 Forbidden 
+Content-Type: image/jpeg
+Set-Cookie: userId=soyeon 
+cache-control: max-age=60 
+ETag: "aaaaaaaaaa" 
+Content-Length: 34012
+죄송합니다. 리소스에 대한 권한이 없습니다.
+```
