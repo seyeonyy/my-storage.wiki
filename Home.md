@@ -14,6 +14,7 @@
 POST /upload HTTP/1.1
 Host: localhost:8080 
 Content-Type: multipart/form-data; boundary=-----XXX
+Cookie: userId=seyeon
 Content-Length: 10457 
 
 -----XXX
@@ -82,13 +83,15 @@ ex) 이 위치에 같은 파일의 이름이 이미 있습니다. 기존 파일�
 ```jsonc
 DELETE /filename HTTP/1.1 
 Host: localhost:8080
+Cookie: userId=seyeon
 ```
 
 ### response
 * 파일이 존재하는 경우
 ```jsonc
 HTTP/1.1 204 No Content
-Content-Type: application/json 
+Content-Type: application/json
+Set-Cookie: userId=seyeon
 Location: /filename
 {
     "message": 파일이 정상적으로 삭제되었습니다.
@@ -98,6 +101,7 @@ Location: /filename
 ```jsonc
 HTTP/1.1 404 Not Found
 Content-Type: application/json 
+Set-Cookie: userId=seyeon
 Location: /filename
 {
     "message": 파일이 존재하지 않습니다.
@@ -115,10 +119,13 @@ Location: /filename
 ```jsonc
 GET /filename HTTP/1.1 
 Host: localhost:8080
+Cookie: userId=seyeon
+
 ```
 * 두 번째 요청
 ```jsonc
 GET /filename 
+Cookie: userId=seyeon
 If-None-Match: "aaaaaaaaaa"
 ```
 
