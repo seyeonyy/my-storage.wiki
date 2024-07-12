@@ -95,7 +95,7 @@ Location: /upload/filename
 ```
 * 파일이 존재하지 않는 경우
 ```jsonc
-HTTP/1.1 404 No Content
+HTTP/1.1 404 Not Fount
 Content-Type: application/json 
 Location: /upload/filename
 {
