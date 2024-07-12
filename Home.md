@@ -143,6 +143,7 @@ Set-Cookie: userId=seyeon
 cache-control: max-age=60 
 ETag: "aaaaaaaaaa" 
 Content-Length: 34012
+```
 
 * 다른 접근자가 파일 다운로드를 시도했을 때
 ```jsonc
