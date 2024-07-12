@@ -38,7 +38,7 @@ Content-Type: image/jpeg
 ```jsonc
 HTTP/1.1 201 Created 
 Content-Type: application/json 
-Location: /upload/seyeon
+Location: /upload/filename
 {   "message": "파일이 정상적으로 업로드되었습니다.",
     "fileUrl": "http://naver.me/xq3rZXIH",
     "fileDescription": {
@@ -74,32 +74,37 @@ ex) 이 위치에 같은 파일의 이름이 이미 있습니다. 기존 파일�
 
 ### 파일 삭제 api 입니다.
 
-### DELETE: /upload/seyeon
+### DELETE: /upload/filename
 
 ### request
 
 ```jsonc
-DELETE /upload/seyeon HTTP/1.1 
+DELETE /upload/filename HTTP/1.1 
 Host: localhost:8080
 ```
 
 ### response
 * 파일이 존재하는 경우
 ```jsonc
-HTTP/1.1 200 OK
+HTTP/1.1 204 No Content
 Content-Type: application/json 
-Location: /upload/seyeon
+Location: /upload/filename
 {
     "message": 파일이 정상적으로 삭제되었습니다.
 }
 ```
 * 파일이 존재하지 않는 경우
 ```jsonc
-HTTP/1.1 204 No Content
+HTTP/1.1 404 No Content
 Content-Type: application/json 
-Location: /upload/seyeon
+Location: /upload/filename
 {
     "message": 파일이 존재하지 않습니다.
 }
 ```
 
+# Download
+
+### 파일 다운로드 api 입니다.
+
+### 
